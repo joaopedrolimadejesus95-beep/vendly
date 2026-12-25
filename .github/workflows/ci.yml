@@ -1,0 +1,48 @@
+name: CI — Lint e Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: vendly
+          POSTGRES_PASSWORD: vendly_test_password
+          POSTGRES_DB: vendly_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Rodar Lint
+        run: npm run lint
+
+      - name: Rodar testes unitários e de integração
+        env:
+          DATABASE_URL: postgresql://vendly:vendly_test_password@localhost:5432/vendly_test
+          SESSION_SECRET: segredo-apenas-para-ci-testes
+        run: npm run test:all

@@ -126,15 +126,17 @@ export async function salvarEmpresa(empresaId, novosDados) {
         empresaId,
       ]
     );
-  } catch (erro) {
+   } catch (erro) {
     if (erro.code === "23505") {
-      throw new Error("Esse endereço de cardápio já está em uso por outro restaurante. Escolha outro.");
+      throw new Error(
+        "Esse endereço de cardápio já está em uso por outro restaurante. Escolha outro.",
+        { cause: erro }
+      );
     }
     throw erro;
   }
   return getEmpresa(empresaId);
 }
-
 export async function getCatalogo(empresaId) {
   const { rows } = await pool.query(
     "SELECT * FROM produtos WHERE empresa_id = $1 AND disponivel = true ORDER BY nome",

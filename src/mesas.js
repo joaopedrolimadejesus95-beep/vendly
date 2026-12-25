@@ -349,7 +349,7 @@ export async function lancarPedidoMesa(empresaId, mesaId, atendenteNome) {
 // Também protegido com trava de linha (FOR UPDATE): evita fechar a mesma
 // mesa duas vezes ao mesmo tempo em dois aparelhos diferentes.
 export async function fecharMesa(empresaId, mesaId, opcoes = {}) {
-  const { formaPagamento, atendenteNome } = opcoes;
+  const { atendenteNome } = opcoes;
   const cliente = await pool.connect();
   try {
     await cliente.query("BEGIN");

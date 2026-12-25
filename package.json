@@ -9,7 +9,8 @@
     "dev": "node --watch src/server.js",
     "test": "node test/run-tests.mjs unit",
     "test:db": "node test/run-tests.mjs db",
-    "test:all": "node test/run-tests.mjs all"
+    "test:all": "node test/run-tests.mjs all",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
@@ -19,5 +20,10 @@
     "node-thermal-printer": "^4.4.4",
     "pg": "^8.13.1",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   }
 }
