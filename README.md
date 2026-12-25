@@ -1,5 +1,9 @@
 # Vendly — SaaS de atendimento para restaurantes
 
+[![CI — Lint e Testes](https://github.com/joaopedrolimadejesus95-beep/vendly/actions/workflows/ci.yml/badge.svg)](https://github.com/joaopedrolimadejesus95-beep/vendly/actions/workflows/ci.yml)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+
 Plataforma multi-empresa com dois canais de venda, usando o mesmo estoque
 e o mesmo painel:
 
@@ -118,6 +122,23 @@ npm start
 
 Acessa `http://localhost:3000/admin.html` e entra com o login/senha que
 você criou.
+
+## Testes e Lint
+
+O projeto usa ESLint e o runner nativo de testes do Node (`node --test`), executados automaticamente no GitHub Actions a cada push ou pull request em `main`:
+
+```bash
+# Verificar código com ESLint
+npm run lint
+
+# Testes unitários (sem banco)
+npm test
+
+# Testes unitários + integração com PostgreSQL descartável
+DATABASE_URL="postgresql://vendly:vendly123@localhost:5432/vendly_test" npm run test:all
+```
+
+Veja mais detalhes da suíte em [test/README.md](./test/README.md).
 
 ## O que já está pronto
 
